@@ -1,0 +1,13 @@
+{
+  "appId": "com.siteforge.app",
+  "appName": "SITE-FORGE",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#080b12"
+  },
+  "plugins": {}
+}

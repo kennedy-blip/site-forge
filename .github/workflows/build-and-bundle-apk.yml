@@ -1,0 +1,131 @@
+name: build-and-bundle-apk
+
+# Builds the SITE-FORGE web bundle, verifies the zero-TypeScript guard and the
+# JS/Rust/Go parity suite, syncs Capacitor, and bundles an ANDROID APK.
+#
+# Honesty note: the release APK produced here is UNSIGNED
+# (app-release-unsigned.apk) unless a real signing configuration is supplied
+# via repository secrets. It is named for what it is — an unsigned debug-class
+# APK build — and the Bootstrap Package (a .zip of build metadata) is never
+# labelled or uploaded as an APK.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (zero-TS guard · JS · Rust · Go parity · web build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Zero-TypeScript guard
+        run: npm run audit:ts
+
+      - name: Stack audit
+        run: npm run audit:stack
+
+      - name: JavaScript tests
+        run: npm run test:js
+
+      - name: Rust tests
+        run: npm run test:rust
+
+      - name: Go tests
+        run: npm run test:go
+
+      - name: Cross-language parity (JS mirror · Rust CLI · Go CLI)
+        run: node scripts/compare-parity.mjs
+
+      - name: UI smoke tests (mount the real app shell in jsdom)
+        run: npm run test:ui
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-forge-web
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  bundle-apk:
+    name: Bundle Android APK (Capacitor + Gradle)
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Capacitor sync (copies dist into the Android project)
+        run: npx cap sync android
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x android/gradlew
+
+      - name: Assemble release APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Inspect APK output
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
+          if [ ! -f "$APK" ]; then
+            echo "::error::Expected unsigned APK at $APK was not produced."
+            exit 1
+          fi
+          ls -la "$APK"
+          sha256sum "$APK"
+
+      - name: Upload Android APK (UNSIGNED — debug-class build, not a signed release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-forge-apk-unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 14

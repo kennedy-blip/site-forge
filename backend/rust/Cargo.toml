@@ -1,0 +1,20 @@
+[package]
+name = "siteforge-audit"
+version = "1.0.0"
+edition = "2021"
+description = "SITE-FORGE offline reference auditor — parity mirror of src/services/SiteIntegrityMirror.js"
+license = "MIT"
+
+[lib]
+name = "siteforge_audit"
+path = "src/lib.rs"
+doctest = false
+
+[[bin]]
+name = "parity-cli"
+path = "src/bin/parity-cli.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 2

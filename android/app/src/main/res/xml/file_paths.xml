@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Exports staged for ACTION_SEND live only in the app cache (siteforge-exports/).
+         Camera/gallery paths are intentionally absent: SITE-FORGE never requests
+         broad storage permissions. -->
+    <cache-path name="siteforge_exports" path="siteforge-exports/" />
+    <cache-path name="siteforge_assets" path="siteforge-assets/" />
+    <files-path name="siteforge_projects" path="projects/" />
+</paths>
