@@ -67,7 +67,7 @@ jobs:
         run: npm run build
 
       - name: Upload web build
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: site-forge-web
           path: dist
@@ -123,7 +123,7 @@ jobs:
           sha256sum "$APK"
 
       - name: Upload Android APK (UNSIGNED — debug-class build, not a signed release)
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: site-forge-apk-unsigned
           path: android/app/build/outputs/apk/release/app-release-unsigned.apk
