@@ -74,10 +74,13 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
+    // Accept preview-proxy hosts (e.g. *.e2b.app) in addition to localhost.
+    allowedHosts: ['.e2b.app', 'localhost', '127.0.0.1'],
   },
   preview: {
     host: true,
     port: 4173,
+    allowedHosts: ['.e2b.app', 'localhost', '127.0.0.1'],
   },
   build: {
     target: 'es2022',
