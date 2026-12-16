@@ -110,7 +110,15 @@ jobs:
 
       - name: Assemble release APK
         working-directory: android
-        run: ./gradlew --no-daemon assembleRelease
+        run: |
+          # Maven Central occasionally rate-limits shared CI egress with HTTP 429
+          # while Gradle resolves dependencies. Retry a couple of times before failing.
+          for attempt in 1 2 3; do
+            ./gradlew --no-daemon assembleRelease && exit 0
+            echo "::warning::Gradle attempt ${attempt} failed (may be upstream Maven 429 rate limiting); retrying..."
+            sleep 30
+          done
+          exit 1
 
       - name: Inspect APK output
         run: |
