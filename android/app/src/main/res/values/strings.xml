@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SITE-FORGE</string>
+    <string name="title_activity_main">SITE-FORGE</string>
+    <string name="package_name">com.siteforge.app</string>
+    <string name="custom_url_scheme">com.siteforge.app</string>
+</resources>

@@ -1,0 +1,779 @@
+{
+  "version": 1,
+  "description": "SITE-FORGE cross-language parity golden vectors. Consumed unchanged by the JS mirror tests, the Rust crate tests/CLI and the Go tests/CLI. Expectations are committed, never regenerated during tests.",
+  "breakpoints": {
+    "bounds": { "mobileMaxPx": 767, "tabletMaxPx": 1023 },
+    "cases": [
+      { "id": "w0", "widthPx": 0 },
+      { "id": "w320", "widthPx": 320 },
+      { "id": "w767_mobile_edge", "widthPx": 767 },
+      { "id": "w768_tablet_edge", "widthPx": 768 },
+      { "id": "w1023_tablet_edge", "widthPx": 1023 },
+      { "id": "w1024_desktop_edge", "widthPx": 1024 },
+      { "id": "w1440", "widthPx": 1440 },
+      { "id": "neg_width", "widthPx": -1 },
+      { "id": "float_width", "widthPx": 767.5 }
+    ],
+    "invalidBoundCases": [
+      { "id": "equal_bounds", "widthPx": 800, "mobileMaxPx": 900, "tabletMaxPx": 900 },
+      { "id": "inverted_bounds", "widthPx": 800, "mobileMaxPx": 1023, "tabletMaxPx": 767 },
+      { "id": "negative_bound", "widthPx": 0, "mobileMaxPx": -1, "tabletMaxPx": 1023 }
+    ],
+    "expect": {
+      "w0": { "ok": true, "breakpoint": "mobile" },
+      "w320": { "ok": true, "breakpoint": "mobile" },
+      "w767_mobile_edge": { "ok": true, "breakpoint": "mobile" },
+      "w768_tablet_edge": { "ok": true, "breakpoint": "tablet" },
+      "w1023_tablet_edge": { "ok": true, "breakpoint": "tablet" },
+      "w1024_desktop_edge": { "ok": true, "breakpoint": "desktop" },
+      "w1440": { "ok": true, "breakpoint": "desktop" },
+      "neg_width": { "ok": false, "error": "INVALID_WIDTH" },
+      "float_width": { "ok": false, "error": "INVALID_WIDTH" },
+      "equal_bounds": { "ok": false, "error": "INVALID_BOUNDS" },
+      "inverted_bounds": { "ok": false, "error": "INVALID_BOUNDS" },
+      "negative_bound": { "ok": false, "error": "INVALID_BOUNDS" }
+    }
+  },
+  "slugs": [
+    { "slug": "", "expect": false },
+    { "slug": "about", "expect": true },
+    { "slug": "about-us", "expect": true },
+    { "slug": "a", "expect": true },
+    { "slug": "notes-2024", "expect": true },
+    { "slug": "2024", "expect": true },
+    { "slug": "a1-b2-c3", "expect": true },
+    { "slug": "-about", "expect": false },
+    { "slug": "about-", "expect": false },
+    { "slug": "about--us", "expect": false },
+    { "slug": "About", "expect": false },
+    { "slug": "about_us", "expect": false },
+    { "slug": "about us", "expect": false },
+    { "slug": "about/us", "expect": false },
+    { "slug": "caf\u00e9", "expect": false },
+    { "slug": "a.b", "expect": false },
+    { "slug": "about?x=1", "expect": false },
+    { "slug": "articles/", "expect": false }
+  ],
+  "urls": [
+    { "url": "/", "expect": true },
+    { "url": "/about", "expect": true },
+    { "url": "/articles/first-note", "expect": true },
+    { "url": "#top", "expect": true },
+    { "url": "#", "expect": false },
+    { "url": "https://example.com/notes", "expect": true },
+    { "url": "http://example.com", "expect": true },
+    { "url": "mailto:hello@example.com", "expect": true },
+    { "url": "tel:+254700000000", "expect": true },
+    { "url": "//evil.example/path", "expect": false },
+    { "url": "javascript:alert(1)", "expect": false },
+    { "url": "JavaScript:alert(1)", "expect": false },
+    { "url": "data:text/html,<script>alert(1)</script>", "expect": false },
+    { "url": "vbscript:msgbox(1)", "expect": false },
+    { "url": "file:///etc/passwd", "expect": false },
+    { "url": "ftp://example.com/file", "expect": false },
+    { "url": "java\nscript:alert(1)", "expect": false },
+    { "url": " https://example.com", "expect": false },
+    { "url": "https://example.com/a b", "expect": false },
+    { "url": "/about\\evil", "expect": false },
+    { "url": "https://example.com/\"onmouseover=\"alert(1)", "expect": false },
+    { "url": "https://example.com/<script>", "expect": false },
+    { "url": "/about'quote", "expect": false },
+    { "url": "about", "expect": false },
+    { "url": "", "expect": false }
+  ],
+  "sites": [
+    {
+      "id": "valid_site",
+      "description": "A valid site with zero findings.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": ["asset_1"],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "", "parentPageId": null, "componentRefs": ["component_card"], "collectionRefs": ["collection_articles"] },
+          { "id": "page_about", "kind": "static", "slug": "about", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_articles", "kind": "static", "slug": "articles", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": ["collection_articles"] },
+          { "id": "page_article_template", "kind": "collectionTemplate", "slug": "", "parentPageId": null, "componentRefs": [], "collectionRefs": ["collection_articles"] }
+        ],
+        "components": [{ "id": "component_card", "componentRefs": [] }],
+        "collections": [
+          {
+            "id": "collection_articles",
+            "slug": "articles",
+            "fields": [
+              { "id": "title", "type": "text", "required": true },
+              { "id": "summary", "type": "richText", "required": false },
+              { "id": "cover", "type": "image", "required": false },
+              { "id": "publishedDate", "type": "date", "required": false },
+              { "id": "rating", "type": "number", "required": false },
+              { "id": "featured", "type": "boolean", "required": false },
+              { "id": "source", "type": "url", "required": false }
+            ],
+            "entries": [
+              {
+                "id": "entry_1",
+                "slug": "first-note",
+                "values": {
+                  "title": "First Note",
+                  "summary": [{ "type": "paragraph", "text": "A local-first note." }],
+                  "cover": "asset_1",
+                  "publishedDate": "2026-01-15",
+                  "rating": 4.5,
+                  "featured": true,
+                  "source": "https://example.com/notes/1"
+                }
+              },
+              {
+                "id": "entry_2",
+                "slug": "second-note",
+                "values": {
+                  "title": "Second Note",
+                  "summary": "Plain text is valid rich text too.",
+                  "rating": 5,
+                  "featured": false,
+                  "source": "mailto:notes@example.com"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": []
+    },
+    {
+      "id": "duplicate_sibling_page_slugs",
+      "description": "Duplicate sibling page slugs, plus the same slug under a different parent which is allowed.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": [],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "", "parentPageId": null, "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_about", "kind": "static", "slug": "about", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_about_dup", "kind": "static", "slug": "about", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_press", "kind": "static", "slug": "press", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_press_dup", "kind": "static", "slug": "press", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_press_child", "kind": "static", "slug": "press", "parentPageId": "page_about", "componentRefs": [], "collectionRefs": [] }
+        ],
+        "components": [],
+        "collections": []
+      },
+      "expect": [
+        {
+          "rule_id": "DUPLICATE_SIBLING_SLUG",
+          "subject_id": "page_about_dup",
+          "related_id": "page_about",
+          "severity": "ERROR",
+          "message": "Sibling pages share the same slug."
+        },
+        {
+          "rule_id": "DUPLICATE_SIBLING_SLUG",
+          "subject_id": "page_press_dup",
+          "related_id": "page_press",
+          "severity": "ERROR",
+          "message": "Sibling pages share the same slug."
+        }
+      ]
+    },
+    {
+      "id": "dangling_page_parent",
+      "description": "Non-home pages with a missing parent id and with no parent at all.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": [],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "", "parentPageId": null, "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_orphan", "kind": "static", "slug": "orphan", "parentPageId": "page_missing", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_rootless", "kind": "static", "slug": "rootless", "parentPageId": null, "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_valid", "kind": "static", "slug": "valid", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] }
+        ],
+        "components": [],
+        "collections": []
+      },
+      "expect": [
+        {
+          "rule_id": "DANGLING_PAGE_PARENT",
+          "subject_id": "page_orphan",
+          "related_id": "page_missing",
+          "severity": "ERROR",
+          "message": "Page parent does not exist."
+        },
+        {
+          "rule_id": "DANGLING_PAGE_PARENT",
+          "subject_id": "page_rootless",
+          "related_id": "",
+          "severity": "ERROR",
+          "message": "Non-home static page has no parent page."
+        }
+      ]
+    },
+    {
+      "id": "page_parent_cycle",
+      "description": "A two-page parent cycle and a self-parenting page.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": [],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "", "parentPageId": null, "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_a", "kind": "static", "slug": "a", "parentPageId": "page_b", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_b", "kind": "static", "slug": "b", "parentPageId": "page_a", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_self", "kind": "static", "slug": "self", "parentPageId": "page_self", "componentRefs": [], "collectionRefs": [] }
+        ],
+        "components": [],
+        "collections": []
+      },
+      "expect": [
+        {
+          "rule_id": "PAGE_PARENT_CYCLE",
+          "subject_id": "page_b",
+          "related_id": "page_a",
+          "severity": "ERROR",
+          "message": "Page parent chain contains a cycle."
+        },
+        {
+          "rule_id": "PAGE_PARENT_CYCLE",
+          "subject_id": "page_self",
+          "related_id": "page_self",
+          "severity": "ERROR",
+          "message": "Page parent chain contains a cycle."
+        }
+      ]
+    },
+    {
+      "id": "component_refs_and_cycle",
+      "description": "A dangling page component reference, a dangling component reference, and a component cycle.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": [],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "", "parentPageId": null, "componentRefs": ["component_missing", "component_a"], "collectionRefs": [] }
+        ],
+        "components": [
+          { "id": "component_a", "componentRefs": ["component_b"] },
+          { "id": "component_b", "componentRefs": ["component_a", "component_missing"] },
+          { "id": "component_c", "componentRefs": [] }
+        ],
+        "collections": []
+      },
+      "expect": [
+        {
+          "rule_id": "COMPONENT_CYCLE",
+          "subject_id": "component_b",
+          "related_id": "component_a",
+          "severity": "ERROR",
+          "message": "Component dependency cycle detected."
+        },
+        {
+          "rule_id": "DANGLING_COMPONENT_REF",
+          "subject_id": "component_b",
+          "related_id": "component_missing",
+          "severity": "ERROR",
+          "message": "Component references a component that does not exist."
+        },
+        {
+          "rule_id": "DANGLING_COMPONENT_REF",
+          "subject_id": "page_home",
+          "related_id": "component_missing",
+          "severity": "ERROR",
+          "message": "Page references a component that does not exist."
+        }
+      ]
+    },
+    {
+      "id": "duplicate_collection_and_entry_slugs",
+      "description": "Duplicate collection slugs, invalid collection and entry slugs, duplicate entry slugs within a collection.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": [],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "", "parentPageId": null, "componentRefs": [], "collectionRefs": ["collection_articles", "collection_notes"] }
+        ],
+        "components": [],
+        "collections": [
+          {
+            "id": "collection_articles",
+            "slug": "articles",
+            "fields": [{ "id": "title", "type": "text", "required": true }],
+            "entries": [
+              { "id": "entry_1", "slug": "first-note", "values": { "title": "First Note" } },
+              { "id": "entry_2", "slug": "first-note", "values": { "title": "Duplicate Slug" } },
+              { "id": "entry_3", "slug": "second-note", "values": { "title": "Second Note" } }
+            ]
+          },
+          {
+            "id": "collection_notes",
+            "slug": "articles",
+            "fields": [{ "id": "title", "type": "text", "required": true }],
+            "entries": [
+              { "id": "entry_b", "slug": "same", "values": { "title": "A" } },
+              { "id": "entry_a", "slug": "same", "values": { "title": "B" } }
+            ]
+          },
+          {
+            "id": "collection_bad_slug",
+            "slug": "Bad Slug",
+            "fields": [{ "id": "title", "type": "text", "required": false }],
+            "entries": [
+              { "id": "entry_bad", "slug": "Not-A-Slug", "values": {} }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "rule_id": "DUPLICATE_COLLECTION_SLUG",
+          "subject_id": "collection_notes",
+          "related_id": "collection_articles",
+          "severity": "ERROR",
+          "message": "Collections share the same slug."
+        },
+        {
+          "rule_id": "DUPLICATE_ENTRY_SLUG",
+          "subject_id": "entry_2",
+          "related_id": "entry_1",
+          "severity": "ERROR",
+          "message": "Entries in the same collection share the same slug."
+        },
+        {
+          "rule_id": "DUPLICATE_ENTRY_SLUG",
+          "subject_id": "entry_b",
+          "related_id": "entry_a",
+          "severity": "ERROR",
+          "message": "Entries in the same collection share the same slug."
+        },
+        {
+          "rule_id": "INVALID_COLLECTION_SLUG",
+          "subject_id": "collection_bad_slug",
+          "related_id": "",
+          "severity": "ERROR",
+          "message": "Collection slug is not a valid lowercase ASCII path segment."
+        },
+        {
+          "rule_id": "INVALID_ENTRY_SLUG",
+          "subject_id": "entry_bad",
+          "related_id": "collection_bad_slug",
+          "severity": "ERROR",
+          "message": "Entry slug is not a valid lowercase ASCII path segment."
+        }
+      ]
+    },
+    {
+      "id": "missing_required_cms_field",
+      "description": "Required CMS fields that are absent or blank.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": [],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "", "parentPageId": null, "componentRefs": [], "collectionRefs": [] }
+        ],
+        "components": [],
+        "collections": [
+          {
+            "id": "collection_articles",
+            "slug": "articles",
+            "fields": [
+              { "id": "title", "type": "text", "required": true },
+              { "id": "summary", "type": "richText", "required": false }
+            ],
+            "entries": [
+              { "id": "entry_1", "slug": "one", "values": {} },
+              { "id": "entry_2", "slug": "two", "values": { "title": "" } },
+              { "id": "entry_3", "slug": "three", "values": { "title": "Complete" } }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "rule_id": "MISSING_REQUIRED_CMS_FIELD",
+          "subject_id": "entry_1",
+          "related_id": "title",
+          "severity": "ERROR",
+          "message": "Required collection field is missing."
+        },
+        {
+          "rule_id": "MISSING_REQUIRED_CMS_FIELD",
+          "subject_id": "entry_2",
+          "related_id": "title",
+          "severity": "ERROR",
+          "message": "Required collection field is missing."
+        }
+      ]
+    },
+    {
+      "id": "wrongly_typed_cms_values",
+      "description": "Entry values that do not match the declared CMS field types, an unknown field, and an unsupported field definition type.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": [],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "", "parentPageId": null, "componentRefs": [], "collectionRefs": [] }
+        ],
+        "components": [],
+        "collections": [
+          {
+            "id": "collection_articles",
+            "slug": "articles",
+            "fields": [
+              { "id": "title", "type": "text", "required": true },
+              { "id": "rating", "type": "number", "required": false },
+              { "id": "featured", "type": "boolean", "required": false },
+              { "id": "when", "type": "date", "required": false },
+              { "id": "link", "type": "url", "required": false },
+              { "id": "cover", "type": "image", "required": false },
+              { "id": "body", "type": "richText", "required": false },
+              { "id": "legacy", "type": "json", "required": false }
+            ],
+            "entries": [
+              {
+                "id": "entry_bad",
+                "slug": "bad",
+                "values": {
+                  "title": 42,
+                  "rating": "five",
+                  "featured": "yes",
+                  "when": "2026-02-30",
+                  "link": "javascript:alert(1)",
+                  "cover": 7,
+                  "body": [{ "type": "paragraph", "text": 5 }]
+                }
+              },
+              {
+                "id": "entry_good",
+                "slug": "good",
+                "values": {
+                  "title": "Fine",
+                  "rating": 5,
+                  "featured": false,
+                  "when": "2024-02-29",
+                  "link": "mailto:hi@example.com",
+                  "body": [{ "type": "paragraph", "text": "Hi" }],
+                  "mystery": "extra"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "rule_id": "INVALID_CMS_FIELD_TYPE",
+          "subject_id": "collection_articles",
+          "related_id": "legacy",
+          "severity": "ERROR",
+          "message": "Collection field uses an unsupported type."
+        },
+        {
+          "rule_id": "INVALID_CMS_FIELD_TYPE",
+          "subject_id": "entry_bad",
+          "related_id": "body",
+          "severity": "ERROR",
+          "message": "Entry value does not match the field type."
+        },
+        {
+          "rule_id": "INVALID_CMS_FIELD_TYPE",
+          "subject_id": "entry_bad",
+          "related_id": "cover",
+          "severity": "ERROR",
+          "message": "Entry value does not match the field type."
+        },
+        {
+          "rule_id": "INVALID_CMS_FIELD_TYPE",
+          "subject_id": "entry_bad",
+          "related_id": "featured",
+          "severity": "ERROR",
+          "message": "Entry value does not match the field type."
+        },
+        {
+          "rule_id": "INVALID_CMS_FIELD_TYPE",
+          "subject_id": "entry_bad",
+          "related_id": "link",
+          "severity": "ERROR",
+          "message": "Entry value does not match the field type."
+        },
+        {
+          "rule_id": "INVALID_CMS_FIELD_TYPE",
+          "subject_id": "entry_bad",
+          "related_id": "rating",
+          "severity": "ERROR",
+          "message": "Entry value does not match the field type."
+        },
+        {
+          "rule_id": "INVALID_CMS_FIELD_TYPE",
+          "subject_id": "entry_bad",
+          "related_id": "title",
+          "severity": "ERROR",
+          "message": "Entry value does not match the field type."
+        },
+        {
+          "rule_id": "INVALID_CMS_FIELD_TYPE",
+          "subject_id": "entry_bad",
+          "related_id": "when",
+          "severity": "ERROR",
+          "message": "Entry value does not match the field type."
+        },
+        {
+          "rule_id": "UNKNOWN_CMS_FIELD",
+          "subject_id": "entry_good",
+          "related_id": "mystery",
+          "severity": "ERROR",
+          "message": "Entry sets a field that is not defined in the collection."
+        }
+      ]
+    },
+    {
+      "id": "missing_image_asset",
+      "description": "Image fields that reference assets not present in the projection.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": ["asset_1"],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "", "parentPageId": null, "componentRefs": [], "collectionRefs": [] }
+        ],
+        "components": [],
+        "collections": [
+          {
+            "id": "collection_articles",
+            "slug": "articles",
+            "fields": [
+              { "id": "title", "type": "text", "required": true },
+              { "id": "cover", "type": "image", "required": false }
+            ],
+            "entries": [
+              { "id": "entry_1", "slug": "one", "values": { "title": "One", "cover": "asset_1" } },
+              { "id": "entry_2", "slug": "two", "values": { "title": "Two", "cover": "asset_missing" } }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "rule_id": "MISSING_IMAGE_ASSET",
+          "subject_id": "entry_2",
+          "related_id": "asset_missing",
+          "severity": "ERROR",
+          "message": "Image field references an asset that does not exist."
+        }
+      ]
+    },
+    {
+      "id": "missing_home_page",
+      "description": "The declared home page is missing, and a page points at it as parent.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": [],
+        "pages": [
+          { "id": "page_about", "kind": "static", "slug": "about", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] }
+        ],
+        "components": [],
+        "collections": []
+      },
+      "expect": [
+        {
+          "rule_id": "DANGLING_PAGE_PARENT",
+          "subject_id": "page_about",
+          "related_id": "page_home",
+          "severity": "ERROR",
+          "message": "Page parent does not exist."
+        },
+        {
+          "rule_id": "MISSING_HOME_PAGE",
+          "subject_id": "page_home",
+          "related_id": "",
+          "severity": "ERROR",
+          "message": "Site home page is missing."
+        }
+      ]
+    },
+    {
+      "id": "invalid_slugs_and_dangling_collection",
+      "description": "Home page with a non-empty slug, invalid static page slugs, and dangling component/collection references.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": [],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "home", "parentPageId": null, "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_bad_slug", "kind": "static", "slug": "About_Us", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_double_hyphen", "kind": "static", "slug": "a--b", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_trailing_hyphen", "kind": "static", "slug": "notes-", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_refs", "kind": "static", "slug": "refs", "parentPageId": "page_home", "componentRefs": ["component_ghost"], "collectionRefs": ["collection_ghost"] }
+        ],
+        "components": [],
+        "collections": []
+      },
+      "expect": [
+        {
+          "rule_id": "DANGLING_COLLECTION_REF",
+          "subject_id": "page_refs",
+          "related_id": "collection_ghost",
+          "severity": "ERROR",
+          "message": "Page references a collection that does not exist."
+        },
+        {
+          "rule_id": "DANGLING_COMPONENT_REF",
+          "subject_id": "page_refs",
+          "related_id": "component_ghost",
+          "severity": "ERROR",
+          "message": "Page references a component that does not exist."
+        },
+        {
+          "rule_id": "INVALID_PAGE_SLUG",
+          "subject_id": "page_bad_slug",
+          "related_id": "",
+          "severity": "ERROR",
+          "message": "Page slug is not a valid lowercase ASCII path segment."
+        },
+        {
+          "rule_id": "INVALID_PAGE_SLUG",
+          "subject_id": "page_double_hyphen",
+          "related_id": "",
+          "severity": "ERROR",
+          "message": "Page slug is not a valid lowercase ASCII path segment."
+        },
+        {
+          "rule_id": "INVALID_PAGE_SLUG",
+          "subject_id": "page_home",
+          "related_id": "",
+          "severity": "ERROR",
+          "message": "Page slug is not a valid lowercase ASCII path segment."
+        },
+        {
+          "rule_id": "INVALID_PAGE_SLUG",
+          "subject_id": "page_trailing_hyphen",
+          "related_id": "",
+          "severity": "ERROR",
+          "message": "Page slug is not a valid lowercase ASCII path segment."
+        }
+      ]
+    },
+    {
+      "id": "combined_sorting_stress",
+      "description": "Many rules firing at once to exercise full deterministic finding ordering.",
+      "projection": {
+        "homePageId": "page_home",
+        "assetIds": ["asset_ok"],
+        "pages": [
+          { "id": "page_home", "kind": "static", "slug": "", "parentPageId": null, "componentRefs": ["component_card", "component_loop_a"], "collectionRefs": ["collection_articles", "collection_gone"] },
+          { "id": "page_blog", "kind": "static", "slug": "blog", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": ["collection_articles"] },
+          { "id": "page_blog_dup", "kind": "static", "slug": "blog", "parentPageId": "page_home", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_loop_1", "kind": "static", "slug": "loop-1", "parentPageId": "page_loop_2", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_loop_2", "kind": "static", "slug": "loop-2", "parentPageId": "page_loop_1", "componentRefs": [], "collectionRefs": [] },
+          { "id": "page_template", "kind": "collectionTemplate", "slug": "", "parentPageId": null, "componentRefs": [], "collectionRefs": ["collection_articles"] }
+        ],
+        "components": [
+          { "id": "component_card", "componentRefs": ["component_icon"] },
+          { "id": "component_icon", "componentRefs": [] },
+          { "id": "component_loop_a", "componentRefs": ["component_loop_b"] },
+          { "id": "component_loop_b", "componentRefs": ["component_loop_a"] },
+          { "id": "component_ghost_ref", "componentRefs": ["component_nope"] }
+        ],
+        "collections": [
+          {
+            "id": "collection_articles",
+            "slug": "articles",
+            "fields": [
+              { "id": "title", "type": "text", "required": true },
+              { "id": "cover", "type": "image", "required": false },
+              { "id": "rating", "type": "number", "required": false }
+            ],
+            "entries": [
+              { "id": "entry_1", "slug": "first-note", "values": { "title": "First", "cover": "asset_gone", "rating": 4 } },
+              { "id": "entry_2", "slug": "first-note", "values": { "title": "", "rating": "high", "bonus": true } },
+              { "id": "entry_3", "slug": "Bad Slug", "values": { "title": "Third" } }
+            ]
+          },
+          {
+            "id": "collection_dupe",
+            "slug": "articles",
+            "fields": [{ "id": "name", "type": "text", "required": true }],
+            "entries": [{ "id": "entry_x", "slug": "x", "values": { "name": "X" } }]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "rule_id": "COMPONENT_CYCLE",
+          "subject_id": "component_loop_b",
+          "related_id": "component_loop_a",
+          "severity": "ERROR",
+          "message": "Component dependency cycle detected."
+        },
+        {
+          "rule_id": "DANGLING_COLLECTION_REF",
+          "subject_id": "page_home",
+          "related_id": "collection_gone",
+          "severity": "ERROR",
+          "message": "Page references a collection that does not exist."
+        },
+        {
+          "rule_id": "DANGLING_COMPONENT_REF",
+          "subject_id": "component_ghost_ref",
+          "related_id": "component_nope",
+          "severity": "ERROR",
+          "message": "Component references a component that does not exist."
+        },
+        {
+          "rule_id": "DUPLICATE_COLLECTION_SLUG",
+          "subject_id": "collection_dupe",
+          "related_id": "collection_articles",
+          "severity": "ERROR",
+          "message": "Collections share the same slug."
+        },
+        {
+          "rule_id": "DUPLICATE_ENTRY_SLUG",
+          "subject_id": "entry_2",
+          "related_id": "entry_1",
+          "severity": "ERROR",
+          "message": "Entries in the same collection share the same slug."
+        },
+        {
+          "rule_id": "DUPLICATE_SIBLING_SLUG",
+          "subject_id": "page_blog_dup",
+          "related_id": "page_blog",
+          "severity": "ERROR",
+          "message": "Sibling pages share the same slug."
+        },
+        {
+          "rule_id": "INVALID_CMS_FIELD_TYPE",
+          "subject_id": "entry_2",
+          "related_id": "rating",
+          "severity": "ERROR",
+          "message": "Entry value does not match the field type."
+        },
+        {
+          "rule_id": "INVALID_ENTRY_SLUG",
+          "subject_id": "entry_3",
+          "related_id": "collection_articles",
+          "severity": "ERROR",
+          "message": "Entry slug is not a valid lowercase ASCII path segment."
+        },
+        {
+          "rule_id": "MISSING_IMAGE_ASSET",
+          "subject_id": "entry_1",
+          "related_id": "asset_gone",
+          "severity": "ERROR",
+          "message": "Image field references an asset that does not exist."
+        },
+        {
+          "rule_id": "MISSING_REQUIRED_CMS_FIELD",
+          "subject_id": "entry_2",
+          "related_id": "title",
+          "severity": "ERROR",
+          "message": "Required collection field is missing."
+        },
+        {
+          "rule_id": "PAGE_PARENT_CYCLE",
+          "subject_id": "page_loop_2",
+          "related_id": "page_loop_1",
+          "severity": "ERROR",
+          "message": "Page parent chain contains a cycle."
+        },
+        {
+          "rule_id": "UNKNOWN_CMS_FIELD",
+          "subject_id": "entry_2",
+          "related_id": "bonus",
+          "severity": "ERROR",
+          "message": "Entry sets a field that is not defined in the collection."
+        }
+      ]
+    }
+  ]
+}

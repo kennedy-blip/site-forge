@@ -1,0 +1,17 @@
+{
+  "generator": "scripts/compare-parity.mjs --report",
+  "goldenSha256": "74d7bb1f1a0894e597d1f32d61747e7ea17a967247234edf0867e07039158f84",
+  "cases": {
+    "breakpoints": 12,
+    "slugs": 18,
+    "urls": 25,
+    "sites": 12
+  },
+  "findings": 46,
+  "cliBytes": {
+    "rust": 10605,
+    "go": 10605
+  },
+  "jsCanonicalLength": 10605,
+  "status": "PARITY OK"
+}

@@ -1,0 +1,45 @@
+# dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+.vercel
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Android build output (generated, never committed)
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/.idea/
+android/app/release/
+android/app/debug/
+android/captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.keystore
+*.jks
+
+# test / tooling caches
+coverage/
+.tmp/
+
+# Rust build output
+backend/rust/target/
